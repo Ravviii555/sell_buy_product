@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartMart - Buy & Sell Marketplace</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #74ebd5, #9face6);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: #283593;
+      font-weight: 700;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #3949ab;
+      margin: 0 15px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #1a237e;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: url('https://img.freepik.com/free-photo/abstract-background-with-gradient-colorful_23-2149147825.jpg') no-repeat center/cover;
+      color: white;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      background: #3949ab;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #1a237e;
+      transform: scale(1.05);
+    }
+
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      color: #283593;
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 15px;
+      width: 250px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      transition: 0.3s;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .product h3 {
+      color: #303f9f;
+      font-size: 1.2rem;
+      margin: 10px 0 5px;
+    }
+
+    .product p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .product button {
+      background: #5c6bc0;
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      margin-bottom: 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .product button:hover {
+      background: #303f9f;
+    }
+
+    .sell-section {
+      background: linear-gradient(to right, #f8bbd0, #ce93d8);
+      color: #333;
+      border-radius: 15px;
+      width: 80%;
+      margin: 50px auto;
+      padding: 30px 20px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .sell-section input, .sell-section textarea {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .sell-section button {
+      background: #6a1b9a;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .sell-section button:hover {
+      background: #4a148c;
+    }
+
+    footer {
+      background: #1a237e;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    footer p {
+      margin: 5px;
+      font-size: 0.95rem;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SmartMart 💼</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#buy">Buy</a>
+      <a href="#sell">Sell</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Buy & Sell Smartly 🌈</h2>
+    <p>Find furniture, laptops, mobiles, and more — or sell your own items easily!</p>
+    <button onclick="scrollToSection('buy')">Explore Now</button>
+  </section>
+
+  <!-- Buy Section -->
+  <section class="section fade-in" id="buy">
+    <h2>🛒 Buy Products</h2>
+    <div class="product-grid">
+      <div class="product">
+        <img src="https://img.freepik.com/free-photo/modern-sofa-living-room_1339-1786.jpg" alt="Furniture">
+        <h3>Luxury Sofa</h3>
+        <p>Price: ₹15,000</p>
+        <button onclick="buyItem('Luxury Sofa')">Buy Now</button>
+      </div>
+
+      <div class="product">
+        <img src="https://img.freepik.com/free-photo/laptop-wooden-desk_53876-16513.jpg" alt="Laptop">
+        <h3>HP Pavilion Laptop</h3>
+        <p>Price: ₹55,000</p>
+        <button onclick="buyItem('HP Pavilion Laptop')">Buy Now</button>
+      </div>
+
+      <div class="product">
+        <img src="https://img.freepik.com/free-photo/smartphone-with-gradient-screen_23-2149437101.jpg" alt="Mobile">
+        <h3>Samsung Galaxy S23</h3>
+        <p>Price: ₹68,000</p>
+        <button onclick="buyItem('Samsung Galaxy S23')">Buy Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sell Section -->
+  <section class="section fade-in" id="sell">
+    <h2>💰 Sell Your Product</h2>
+    <div class="sell-section">
+      <h3>Post Your Item for Sale</h3>
+      <input type="text" id="productName" placeholder="Product Name" required>
+      <input type="text" id="productPrice" placeholder="Price (₹)" required>
+      <textarea id="productDesc" placeholder="Description" rows="3"></textarea>
+      <button onclick="postItem()">Post Item</button>
+      <p id="confirmation" style="margin-top:10px;font-weight:600;"></p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>📍 Address: No.12, Tech Street, Smart City, Tamil Nadu, India</p>
+    <p>📞 Contact: +91 7020508765 | ✉️ smartmart@gmail.com</p>
+    <p>&copy; 2025 SmartMart - Your Trusted Buy & Sell Platform 💻</p>
+  </footer>
+
+  <script>
+    function buyItem(item) {
+      alert("You selected to buy: " + item + " ✅");
+    }
+
+    function postItem() {
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      const desc = document.getElementById('productDesc').value;
+
+      if (name && price) {
+        document.getElementById('confirmation').innerText =
+          "🎉 Your item '" + name + "' has been posted successfully for ₹" + price + "!";
+      } else {
+        alert("Please fill in product name and price!");
+      }
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const faders = document.querySelectorAll('.fade-in');
+    window.addEventListener('scroll', () => {
+      faders.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) el.classList.add('visible');
+      });
+    });
+  </script>
+</body>
+</html>
